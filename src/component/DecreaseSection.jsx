@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const DecreaseSection = async () => {
   let products = [];
 
@@ -66,7 +68,8 @@ const DecreaseSection = async () => {
                 /^(https?:\/\/|\/)/.test(item.image);
 
               return (
-                <div
+                <Link
+                  href={`/product/${item.id}`}
                   key={item.id || item.slug}
                   className="rounded-[22px] border border-[#dce7df] bg-[#fbfdfb] p-5 transition-all duration-300 hover:shadow-lg"
                 >
@@ -110,7 +113,7 @@ const DecreaseSection = async () => {
                       ▼ {bn(changePercent)}%
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

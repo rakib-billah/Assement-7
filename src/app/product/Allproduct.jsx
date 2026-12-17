@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const Allproduct = async () => {
   let products = [];
 
@@ -67,7 +69,8 @@ const Allproduct = async () => {
                 /^(https?:\/\/|\/)/.test(item.image);
 
               return (
-                <div
+                <Link
+                  href={`/product/${item.id}`}
                   key={item.id || item.slug}
                   className="bg-[#fbfdfb] border border-[#dce7df]
                     rounded-[22px] p-5
@@ -129,7 +132,7 @@ const Allproduct = async () => {
                       {isUp ? "▲" : isDown ? "▼" : "—"} {bn(changePercent)}%
                     </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

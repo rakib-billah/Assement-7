@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const CategoryDetailsPage = async ({ params }) => {
   const { slug } = await params;
 
@@ -40,7 +42,7 @@ const CategoryDetailsPage = async ({ params }) => {
     categoryName =
       products[0]?.category?.nameBn || products[0]?.categoryNameBn || slug;
   } catch (error) {
-    console.error(error);
+    console.error("Product fetch error:", error);
   }
 
   // Bangla Number Formatter
@@ -91,9 +93,10 @@ const CategoryDetailsPage = async ({ params }) => {
               const isDecreased = changeDirection === "down";
 
               return (
-                <div
+                <Link
                   key={item.id || item.slug}
-                  className="rounded-[22px] border border-[#dce7df] bg-[#fbfdfb] p-5 transition-all duration-300 hover:shadow-lg"
+                  href={`/product/${item.id}`}
+                  className="block rounded-[22px] border border-[#dce7df] bg-[#fbfdfb] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-green-200 hover:shadow-lg"
                 >
                   {/* Product Image and Name */}
                   <div className="flex items-center gap-4">
@@ -151,11 +154,12 @@ const CategoryDetailsPage = async ({ params }) => {
                       </div>
                     )}
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>
         ) : (
+          /* Empty State */
           <div className="rounded-2xl bg-white p-10 text-center">
             <div className="mb-3 text-5xl">📦</div>
 

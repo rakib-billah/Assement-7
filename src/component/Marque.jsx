@@ -1,5 +1,4 @@
 import Marquee from "react-fast-marquee";
-import Link from "next/link";
 
 const Marque = async () => {
   const res = await fetch(
@@ -7,7 +6,6 @@ const Marque = async () => {
   );
 
   const data = await res.json();
-  console.log(data);
 
   return (
     <div>
@@ -22,20 +20,15 @@ const Marque = async () => {
           const isDown = item.change.dir === "down";
 
           return (
-            <Link
+            <div
               key={item.id}
-              href={`/product/${item.slug}`}
-              className="flex items-center gap-2 mx-2 sm:mx-3 px-3 py-2  transition-colors whitespace-nowrap text-sm sm:text-base md:text-lg border-r border-[#E5EAE7]"
+              className="flex items-center gap-2 mx-2 sm:mx-3 px-3 py-2 transition-colors whitespace-nowrap text-sm sm:text-base md:text-lg border-r border-[#E5EAE7]"
             >
               <span className="text-base sm:text-lg leading-none">
                 {item.image}
               </span>
 
               <span className="font-medium text-[#374151]">{item.nameBn}</span>
-
-              <span className="text-[#6B7280] text-xs sm:text-sm">
-                ({item.serviceType})
-              </span>
 
               <span className="font-medium text-[#6B7280]">
                 {item.today} টাকা
@@ -55,7 +48,7 @@ const Marque = async () => {
                 {!isUp && !isDown && "— "}
                 {item.change.pct}
               </span>
-            </Link>
+            </div>
           );
         })}
       </Marquee>

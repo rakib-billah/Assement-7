@@ -1,4 +1,4 @@
-import Allproduct from "@/component/Allproduct";
+import Allproduct from "@/app/product/Allproduct";
 import Banner from "@/component/Banner";
 import DecreaseSection from "@/component/DecreaseSection";
 import IncreaseSection from "@/component/Increase";

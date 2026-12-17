@@ -1,5 +1,7 @@
 "use client";
+
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { signUp, signIn } from "@/lib/auth-client";
@@ -7,37 +9,75 @@ import { FcGoogle } from "react-icons/fc";
 import { VscGithubInverted } from "react-icons/vsc";
 
 const Register = () => {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   // Form Submit
   const onSubmit = async (e) => {
     e.preventDefault();
+
     const formData = new FormData(e.currentTarget);
     const data = Object.fromEntries(formData.entries());
-    console.log(data);
 
-    // MONGODB DATA PASS
-    const { data: resData, error } = await signUp.email({
-      name: data.name,
-      email: data.email,
-      password: data.password,
-    });
+    // Password Match Check
+    if (data.password !== data.confirmPassword) {
+      alert("পাসওয়ার্ড মিলছে না!");
+      return;
+    }
 
-    console.log(resData, error);
+    try {
+      setLoading(true);
+
+      // Signup
+      const { data: resData, error } = await signUp.email({
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        image: data.image || undefined,
+      });
+
+      if (error) {
+        console.error("Signup Error:", error);
+        alert(error.message || "Signup failed!");
+        return;
+      }
+
+      console.log("Signup Successful:", resData);
+
+      // Redirect to Home Page
+      router.replace("/");
+    } catch (error) {
+      console.error("Signup Error:", error);
+      alert("কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন!");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  //SINGIN GOOGLE,
+  // SIGN IN GOOGLE
   const handelClick = async () => {
-    const singInData = await signIn.social({
-      provider: "google",
-    });
+    try {
+      await signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+    } catch (error) {
+      console.error(error);
+    }
   };
 
-  //SINGIN GITHUB
+  // SIGN IN GITHUB
   const handelGit = async () => {
-    const githubData = await signIn.social({
-      provider: "github",
-    });
+    try {
+      await signIn.social({
+        provider: "github",
+        callbackURL: "/",
+      });
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -69,6 +109,24 @@ const Register = () => {
               className="input input-bordered w-full bg-transparent border-[#DFE8DF] rounded-lg h-11 text-sm"
               required
             />
+          </div>
+
+          {/* Profile Image URL */}
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              প্রোফাইল ছবির URL
+            </label>
+
+            <input
+              type="url"
+              name="image"
+              placeholder="https://example.com/profile.jpg"
+              className="input input-bordered w-full bg-transparent border-[#DFE8DF] rounded-lg h-11 text-sm"
+            />
+
+            <p className="text-xs text-gray-400 mt-1">
+              আপনার প্রোফাইল ছবির লিংক দিন (ঐচ্ছিক)।
+            </p>
           </div>
 
           {/* Email */}
@@ -132,9 +190,10 @@ const Register = () => {
           {/* Register Button */}
           <button
             type="submit"
-            className="btn w-full bg-green-700 hover:bg-green-800 text-white border-none rounded-lg h-11 min-h-11 text-sm font-semibold"
+            disabled={loading}
+            className="btn w-full bg-green-700 hover:bg-green-800 text-white border-none rounded-lg h-11 min-h-11 text-sm font-semibold disabled:bg-gray-400"
           >
-            অ্যাকাউন্ট তৈরি করুন
+            {loading ? "অ্যাকাউন্ট তৈরি হচ্ছে..." : "অ্যাকাউন্ট তৈরি করুন"}
           </button>
         </form>
 
@@ -148,8 +207,9 @@ const Register = () => {
         </div>
 
         {/* Social Login */}
-        <div className="grid grid-cols-1 sm:grid-cols-1 gap-2">
+        <div className="grid grid-cols-1 gap-2">
           <button
+            type="button"
             onClick={handelClick}
             className="btn btn-outline border-[#DFE8DF] bg-transparent text-gray-700 hover:bg-gray-100 rounded-lg text-xs sm:text-sm"
           >
@@ -158,6 +218,7 @@ const Register = () => {
           </button>
 
           <button
+            type="button"
             onClick={handelGit}
             className="btn btn-outline border-[#DFE8DF] bg-transparent text-gray-700 hover:bg-gray-100 rounded-lg text-xs sm:text-sm"
           >
@@ -187,4 +248,5 @@ const Register = () => {
     </div>
   );
 };
+
 export default Register;
